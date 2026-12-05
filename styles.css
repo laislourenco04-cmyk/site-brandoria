@@ -562,7 +562,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 /* ---------- final ---------- */
 .final { position: relative; padding: 150px 22px 170px; overflow: hidden; isolation: isolate; }
 .final .glow--a { top: 55%; }
-.final__orb { width: 150px; margin: 0 auto 40px; animation: float 7s ease-in-out infinite; }
+.final__orb { width: 150px; height: auto; margin: 0 auto 40px; animation: float 7s ease-in-out infinite; }
 .final .display { max-width: 980px; margin: 0 auto; }
 
 /* ---------- rodapé ---------- */
