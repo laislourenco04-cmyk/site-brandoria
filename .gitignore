@@ -1,0 +1,6 @@
+.DS_Store
+# originais que o site não usa (ficam só no computador)
+assets/prints/
+assets/logos/
+assets/foto-lais.jpg
+copy-site-brandoria.md
