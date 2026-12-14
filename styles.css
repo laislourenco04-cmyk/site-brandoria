@@ -517,6 +517,16 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .marquee__track img:hover { transform: translateY(-6px); }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
+/* ---------- público dos Reels ---------- */
+.audience { margin-top: 130px; }
+.audience__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 56px; }
+.aud { display: grid; grid-template-columns: minmax(0, 190px) 1fr; gap: 28px; align-items: center; padding: 26px; }
+.aud img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); cursor: zoom-in; }
+.aud h4 { font-family: var(--display); font-weight: 500; font-size: 22px; }
+.aud__views { color: var(--ink-2); font-size: 15px; margin: 4px 0 18px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.aud__views strong { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(32px, 3.2vw, 42px); line-height: 1.15; white-space: nowrap; color: var(--ink); font-feature-settings: "lnum" 1; }
+.audience__note { text-align: center; margin-top: 24px; }
+
 /* ---------- depoimentos ---------- */
 .quotes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 60px; }
 .quote { padding: 14px 14px 24px; display: flex; flex-direction: column; }
@@ -619,6 +629,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   .topbar__nav { display: none; }
   .problem, .split, .lia, .about { grid-template-columns: 1fr; gap: 44px; }
   .quotes { grid-template-columns: 1fr 1fr; }
+  .audience__grid { grid-template-columns: 1fr; }
   .chat { max-width: 420px; }
   .about__photo { max-width: 520px; }
 }
@@ -631,7 +642,9 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   .stats__grid { grid-template-columns: 1fr 1fr; }
   .stat:nth-child(3) { border-left: 0; }
   .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
-  .stats__grid:not(.stats__grid--3) .stat strong { font-size: 34px; white-space: nowrap; }
+  .stats__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats__grid:not(.stats__grid--3) .stat { padding: 28px 10px; }
+  .stats__grid:not(.stats__grid--3) .stat strong { font-size: clamp(20px, 6.3vw, 34px); white-space: nowrap; }
   .stats__grid--3 { grid-template-columns: 1fr; }
   .stats__grid--3 .stat + .stat { border-left: 0; border-top: 1px solid var(--line); }
   .problem { padding-bottom: 100px; }
@@ -649,6 +662,10 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   .phone__tag { font-size: 12px; padding: 6px 12px; }
 
   .metrics { grid-template-columns: 1fr; }
+  .audience { margin-top: 90px; }
+  .aud { grid-template-columns: 104px minmax(0, 1fr); gap: 16px; padding: 16px; }
+  .aud__views strong { font-size: 28px; }
+  .aud .metrics__list strong { display: block; line-height: 1.25; }
   .metrics__print { max-width: 220px; margin: 0 auto; }
   .steps, .cards3, .study__nums, .cards2 { grid-template-columns: 1fr; }
   .subhead { margin-top: 80px; }
