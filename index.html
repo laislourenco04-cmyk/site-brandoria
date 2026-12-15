@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 
@@ -22,6 +22,7 @@
 <header class="topbar" id="topo">
   <a href="#topo" class="topbar__logo" aria-label="BrandorIA, voltar ao topo">
     <img src="assets/img/logo-horizontal.png" alt="BrandorIA®" width="190" height="40">
+    <canvas class="topbar__bolha" data-bolha-logo aria-hidden="true"></canvas>
   </a>
   <nav class="topbar__nav" aria-label="Seções">
     <a href="#clone">Clone</a>
@@ -43,15 +44,20 @@
     <span class="streak"></span>
   </div>
 
-  <p class="pill reveal"><span class="dot"></span>BrandorIA® · Sua inteligência que fura a bolha</p>
-
+  <!-- primeira tela: só título e bolha -->
+  <div class="hero__cena">
   <h1 class="hero__title reveal">
     Pare de perder cliente<br><span class="grad">por falta de tempo.</span>
   </h1>
 
-  <div class="hero__orb reveal" aria-hidden="true">
+  <div class="hero__orb reveal" data-bolha-hero aria-hidden="true">
+    <span class="bolha__chao"></span>
     <img src="assets/img/bolha.png" alt="" width="330" height="330">
+    <canvas class="bolha__tela"></canvas>
   </div>
+  </div>
+
+  <p class="pill reveal"><span class="dot"></span>BrandorIA® · Sua inteligência que fura a bolha</p>
 
   <p class="hero__sub reveal">A BrandorIA grava, posta e atende por você. Um clone com o seu rosto e a sua voz aparece no seu perfil todo dia, e a LIA responde seus clientes no WhatsApp e no Direct a qualquer hora. Você continua atendendo e o perfil continua crescendo.</p>
 
@@ -73,22 +79,30 @@
 </section>
 
 <!-- ============ 3. O PROBLEMA ============ -->
+<div class="amanha">
+<picture class="amanha__cena" aria-hidden="true">
+  <source media="(max-width: 720px)" srcset="assets/img/amanha-celular.webp">
+  <img src="assets/img/amanha-computador.webp" alt="" loading="lazy" width="1584" height="672">
+</picture>
 <section class="problem">
-  <h2 class="display reveal">O vídeo fica pra amanhã.<br><span class="dim">E amanhã a agenda lota de novo.</span></h2>
+  <h2 class="display reveal"><span class="frase">O vídeo fica pra amanhã.</span> <span class="frase dim">E amanhã a agenda lota de novo.</span></h2>
   <div class="problem__body">
     <p class="reveal">Quem vive de atender sabe como o dia acaba. Cliente que atrasa, ligação na hora do almoço, reunião que estica meia hora. O roteiro que você ia gravar continua no bloco de notas, o perfil passa uma semana parado e a mensagem que chegou às 21h só recebe resposta no dia seguinte, quando a pessoa já fechou com outro profissional.</p>
     <p class="reveal">No Instagram cresce quem aparece todo dia, não quem grava mais bonito. No WhatsApp fecha quem responde primeiro. As duas coisas pedem um tempo que a sua agenda não tem.</p>
     <p class="problem__punch reveal">A BrandorIA tira esse tempo da conta.</p>
   </div>
 </section>
+</div>
 
 <!-- ============ 4. OS TRÊS PRODUTOS ============ -->
 <section class="products">
   <h2 class="display display--center reveal">Três produtos. <span class="grad">Um perfil que não para.</span></h2>
 
-  <div class="deck reveal" role="list">
+  <div class="carrossel galeria reveal" data-carrossel="galeria" role="group" aria-label="Os três produtos">
+  <div class="deck carrossel__trilho" data-trilho role="list">
     <a class="deck__card is-open" href="#clone" role="listitem">
       <span class="deck__num">01</span>
+      <span class="cena" data-cena="clone" aria-hidden="true"><canvas></canvas></span>
       <span class="deck__label">Seu Clone com IA</span>
       <span class="deck__body">
         <span class="deck__kicker">01 · Clone</span>
@@ -98,6 +112,7 @@
     </a>
     <a class="deck__card" href="#social" role="listitem">
       <span class="deck__num">02</span>
+      <span class="cena" data-cena="social" aria-hidden="true"><span class="quadro" style="--luz:rgba(91,124,255,.75)"><i></i></span><span class="quadro" style="--luz:rgba(159,211,255,.6)"><i></i></span><span class="quadro" style="--luz:rgba(199,184,255,.65)"><i></i></span><span class="quadro" style="--luz:rgba(91,124,255,.6)"><i></i></span><span class="quadro" style="--luz:rgba(199,184,255,.55)"><i></i></span><canvas></canvas></span>
       <span class="deck__label">Social Media</span>
       <span class="deck__body">
         <span class="deck__kicker">02 · Social Media</span>
@@ -107,6 +122,7 @@
     </a>
     <a class="deck__card" href="#lia" role="listitem">
       <span class="deck__num">03</span>
+      <span class="cena" data-cena="lia" aria-hidden="true"><span class="balao balao--in"><b></b><b style="width:62%"></b></span><span class="balao balao--out"><span class="linhas"><b></b><b style="width:74%"></b></span><span class="pontos"><u></u><u></u><u></u></span></span><canvas></canvas></span>
       <span class="deck__label">LIA</span>
       <span class="deck__body">
         <span class="deck__kicker">03 · Atendimento</span>
@@ -115,10 +131,15 @@
       </span>
     </a>
   </div>
+  </div>
 </section>
 
 <!-- ============ 5. CLONE ============ -->
 <section class="section" id="clone">
+  <picture class="fundo" aria-hidden="true">
+    <source media="(max-width: 720px)" srcset="assets/img/fundo-espelho-celular.webp">
+    <img src="assets/img/fundo-espelho.webp" alt="" loading="lazy" width="1600" height="1000">
+  </picture>
   <p class="kicker reveal">01. Seu Clone com IA</p>
   <h2 class="display display--center reveal">Uma dessas é a Grazi.<br><span class="grad">A outra é o clone dela.</span></h2>
   <p class="lead lead--center reveal">Consegue dizer qual é qual?</p>
@@ -161,9 +182,9 @@
 
   <h3 class="subhead reveal">Como funciona</h3>
   <ol class="steps">
-    <li class="glass reveal"><span class="steps__n">1</span><h4>Você grava uma vez.</h4><p>Uma gravação curta, com a nossa orientação. É a única vez que você precisa parar a agenda.</p></li>
-    <li class="glass reveal"><span class="steps__n">2</span><h4>A gente clona.</h4><p>Rosto, voz, sotaque e as expressões que fazem as pessoas te reconhecerem no meio do feed.</p></li>
-    <li class="glass reveal"><span class="steps__n">3</span><h4>O clone grava por você.</h4><p>Você aprova o roteiro e o vídeo sai pronto. Sem tripé, sem ring light, sem refazer o take pela quinta vez.</p></li>
+    <li class="glass reveal"><img class="steps__img" src="assets/img/passo-1.webp" alt="" loading="lazy" width="840" height="564"><span class="steps__n">1</span><h4>Você grava uma vez.</h4><p>Uma gravação curta, com a nossa orientação. É a única vez que você precisa parar a agenda.</p></li>
+    <li class="glass reveal"><img class="steps__img" src="assets/img/passo-2.webp" alt="" loading="lazy" width="840" height="564"><span class="steps__n">2</span><h4>A gente clona.</h4><p>Rosto, voz, sotaque e as expressões que fazem as pessoas te reconhecerem no meio do feed.</p></li>
+    <li class="glass reveal"><img class="steps__img" src="assets/img/passo-3.webp" alt="" loading="lazy" width="840" height="564"><span class="steps__n">3</span><h4>O clone grava por você.</h4><p>Você aprova o roteiro e o vídeo sai pronto. Sem tripé, sem ring light, sem refazer o take pela quinta vez.</p></li>
   </ol>
 
   <div class="center reveal"><a class="btn btn--light" data-wa="clone" href="#" target="_blank" rel="noopener">Quero o meu clone</a></div>
@@ -171,8 +192,12 @@
 
 <!-- ============ 6. SOCIAL MEDIA ============ -->
 <section class="section section--tint" id="social">
+  <picture class="social-cena" aria-hidden="true">
+    <source media="(min-width: 721px) and (max-width: 900px)" srcset="assets/img/social-fila-larga.webp">
+    <img src="assets/img/social-fila.webp" alt="" loading="lazy" width="1200" height="896">
+  </picture>
   <p class="kicker reveal">02. Social Media BrandorIA</p>
-  <h2 class="display display--center reveal">Você aprova.<br><span class="grad">O resto aparece postado.</span></h2>
+  <h2 class="display display--center reveal"><span class="frase">Você aprova.</span> <span class="frase grad">O resto aparece postado.</span></h2>
   <p class="lead lead--center reveal">Ter um clone resolve a gravação. Ainda falta decidir o que ele vai falar, como cortar o vídeo pra ninguém pular nos primeiros segundos e o que escrever na legenda. O Social Media BrandorIA cuida de tudo isso, com o seu clone como protagonista.</p>
 
   <div class="cards3">
@@ -187,6 +212,10 @@
 
 <!-- ============ 7. LIA ============ -->
 <section class="section" id="lia">
+  <picture class="lia-fundo" aria-hidden="true">
+    <source media="(max-width: 720px)" srcset="assets/img/lia-noite-celular.webp">
+    <img src="assets/img/lia-noite-computador.webp" alt="" loading="lazy" width="1376" height="768">
+  </picture>
   <p class="kicker reveal">03. LIA</p>
   <h2 class="display display--center reveal">A LIA responde em segundos.<br><span class="grad">Às 3 da manhã também.</span></h2>
 
@@ -216,17 +245,22 @@
   </div>
 
   <div class="study">
-    <h3 class="display display--center reveal">Cinco minutos decidem<br><span class="grad">se o cliente é seu.</span></h3>
+    <h3 class="display display--center reveal"><span class="frase">Cinco minutos decidem</span> <span class="frase grad">se o cliente é seu.</span></h3>
     <div class="study__nums">
       <div class="bignum glass reveal"><strong data-count="100" data-suffix="x">100x</strong><p>mais chance de falar com o contato quando a resposta sai em 5 minutos, e não em 30</p></div>
       <div class="bignum glass reveal"><strong data-count="21" data-suffix="x">21x</strong><p>mais chance de qualificar esse contato</p></div>
       <div class="bignum glass reveal"><strong data-count="42" data-suffix=" horas">42 horas</strong><p>foi o tempo médio de resposta das empresas analisadas pela Harvard Business Review</p></div>
     </div>
+    <div class="study__corpo">
+    <picture class="study__cena" aria-hidden="true">
+      <img src="assets/img/ampulheta.webp" alt="" loading="lazy" width="928" height="1152">
+    </picture>
     <div class="study__text">
       <p class="reveal">O pesquisador James Oldroyd, do MIT, mediu o que acontece com um contato conforme o tempo passa sem resposta. Quem responde em até 5 minutos tem até 100 vezes mais chance de conseguir falar com a pessoa do que quem responde em 30 minutos.</p>
       <p class="reveal">Anos depois, um estudo publicado na Harvard Business Review olhou mais de 2 mil empresas. O tempo médio de resposta foi de 42 horas, e quase um quarto delas nunca respondeu.</p>
       <p class="highlight reveal">Ninguém responde em 5 minutos com a agenda cheia. A LIA responde, porque não está no meio de uma consulta, não sai pra almoçar e não dorme.</p>
       <p class="source reveal">Lead Response Management Study, MIT e InsideSales, 2007. "The Short Life of Online Sales Leads", Harvard Business Review, 2011.</p>
+    </div>
     </div>
     <div class="center reveal">
       <a class="btn btn--light" data-wa="lia" href="#" target="_blank" rel="noopener">Testar a LIA agora</a>
@@ -237,6 +271,10 @@
 
 <!-- ============ 8. RESULTADOS ============ -->
 <section class="section section--tint" id="resultados">
+  <picture class="fundo" aria-hidden="true">
+    <source media="(max-width: 720px)" srcset="assets/img/fundo-seda-celular.webp">
+    <img src="assets/img/fundo-seda.webp" alt="" loading="lazy" width="1600" height="1000">
+  </picture>
   <h2 class="display display--center reveal">36 milhões de visualizações<br><span class="grad">não acontecem por sorte.</span></h2>
 
   <div class="stats__grid stats__grid--3">
@@ -247,17 +285,19 @@
 
   <p class="lead lead--center reveal">Alguns foram gravados pelo clone, outros pelos próprios clientes. Todos passaram pelo mesmo roteiro e pela mesma edição. O que separa um Reel de 11 milhões de um vídeo que ninguém vê raramente é a câmera.</p>
 
-  <div class="marquee reveal" aria-label="Prints de insights de Reels de clientes">
-    <div class="marquee__track">
-      <img src="assets/img/reel-11mi.jpg" alt="Reel com 11 milhões de visualizações" loading="lazy" data-zoom>
-      <img src="assets/img/reel-8.9mi.jpg" alt="Reel com 8,9 milhões de visualizações" loading="lazy" data-zoom>
-      <img src="assets/img/reel-6.5mi.jpg" alt="Reel com 6,5 milhões de visualizações" loading="lazy" data-zoom>
-      <img src="assets/img/reel-3.4mi.jpg" alt="Reel com 3,4 milhões de visualizações" loading="lazy" data-zoom>
-      <img src="assets/img/reel-sibo-2.8mi.jpg" alt="Reel com 2,8 milhões de visualizações" loading="lazy" data-zoom>
-      <img src="assets/img/reel-2mi.jpg" alt="Reel com 2 milhões de visualizações" loading="lazy" data-zoom>
-      <img src="assets/img/reel-grazi-1mi.jpg" alt="Reel da Grazi com 1 milhão de visualizações" loading="lazy" data-zoom>
-      <img src="assets/img/reel-484mil.jpg" alt="Reel com 484 mil visualizações" loading="lazy" data-zoom>
-      <img src="assets/img/reel-386mil.jpg" alt="Reel com 386 mil visualizações" loading="lazy" data-zoom>
+  <div class="carrossel fila reveal" data-carrossel="looping" role="group" aria-label="Prints de insights de Reels de clientes">
+    <div class="fila__janela" data-janela tabindex="0">
+    <ul class="fila__trilho mural" data-trilho>
+      <li><img src="assets/img/reel-11mi.jpg" alt="Reel com 11 milhões de visualizações" loading="lazy" data-zoom></li>
+      <li><img src="assets/img/reel-8.9mi.jpg" alt="Reel com 8,9 milhões de visualizações" loading="lazy" data-zoom></li>
+      <li><img src="assets/img/reel-6.5mi.jpg" alt="Reel com 6,5 milhões de visualizações" loading="lazy" data-zoom></li>
+      <li><img src="assets/img/reel-3.4mi.jpg" alt="Reel com 3,4 milhões de visualizações" loading="lazy" data-zoom></li>
+      <li><img src="assets/img/reel-sibo-2.8mi.jpg" alt="Reel com 2,8 milhões de visualizações" loading="lazy" data-zoom></li>
+      <li><img src="assets/img/reel-2mi.jpg" alt="Reel com 2 milhões de visualizações" loading="lazy" data-zoom></li>
+      <li><img src="assets/img/reel-grazi-1mi.jpg" alt="Reel da Grazi com 1 milhão de visualizações" loading="lazy" data-zoom></li>
+      <li><img src="assets/img/reel-484mil.jpg" alt="Reel com 484 mil visualizações" loading="lazy" data-zoom></li>
+      <li><img src="assets/img/reel-386mil.jpg" alt="Reel com 386 mil visualizações" loading="lazy" data-zoom></li>
+    </ul>
     </div>
   </div>
 
@@ -266,30 +306,38 @@
 
 <!-- ============ 9. DEPOIMENTOS ============ -->
 <section class="section" id="depoimentos">
+  <picture class="fundo" aria-hidden="true">
+    <source media="(max-width: 720px)" srcset="assets/img/fundo-baloes-celular.webp">
+    <img src="assets/img/fundo-baloes.webp" alt="" loading="lazy" width="1600" height="1000">
+  </picture>
   <h2 class="display display--center reveal">O que chega no<br><span class="grad">nosso WhatsApp</span></h2>
   <p class="lead lead--center reveal">Prints reais, do jeito que chegaram.</p>
 
-  <div class="quotes">
-    <figure class="quote glass reveal">
+  <div class="quotes carrossel fila reveal" data-carrossel="looping" role="group" aria-label="Depoimentos de clientes">
+    <div class="fila__janela" data-janela tabindex="0">
+    <div class="fila__trilho" data-trilho>
+    <figure class="quote glass">
       <img src="assets/img/depoimento-grazi-story-10mil.jpg" alt="Story da Grazi Castro comemorando 10 mil seguidores em 1 dia" loading="lazy" data-zoom>
       <blockquote>"10 mil seguidores em 1 dia! Parabéns @laislourencoia e equipe @brandor.ia. Estou muito feliz"</blockquote>
       <figcaption>Grazi Castro, story</figcaption>
     </figure>
-    <figure class="quote glass reveal">
+    <figure class="quote glass">
       <img src="assets/img/depoimento-grazi-whatsapp.jpg" alt="Mensagem da Grazi Castro no WhatsApp" loading="lazy" data-zoom>
       <blockquote>"Muitos leads chegando. Muitos seguidores. Agendamentos. Leads quentes. Estou muito satisfeita"</blockquote>
       <figcaption>Grazi Castro, WhatsApp</figcaption>
     </figure>
-    <figure class="quote glass reveal">
+    <figure class="quote glass">
       <img src="assets/img/depoimento-raquel-pontara.jpg" alt="Mensagem da Raquel Pontara no WhatsApp" loading="lazy" data-zoom>
       <blockquote>"Tivemos 3 records em agosto. De faturamento, de seguidores por post e também de investimento"</blockquote>
       <figcaption>Raquel Pontara, WhatsApp</figcaption>
     </figure>
-    <figure class="quote glass reveal">
+    <figure class="quote glass">
       <img src="assets/img/depoimento-camila-del-moro.jpg" alt="Mensagem da Camila Del Moro no WhatsApp" loading="lazy" data-zoom>
       <blockquote>"Ficou além do que imaginei. Vocês são diferentes mesmo!!"</blockquote>
       <figcaption>Camila Del Moro, WhatsApp</figcaption>
     </figure>
+    </div>
+    </div>
   </div>
 </section>
 
@@ -314,6 +362,10 @@
 
 <!-- ============ 11. FAQ ============ -->
 <section class="section" id="faq">
+  <picture class="fundo" aria-hidden="true">
+    <source media="(max-width: 720px)" srcset="assets/img/fundo-agua-celular.webp">
+    <img src="assets/img/fundo-agua.webp" alt="" loading="lazy" width="1600" height="1000">
+  </picture>
   <h2 class="display display--center reveal">Perguntas frequentes</h2>
   <div class="faq">
     <details class="reveal"><summary>O clone parece robô?</summary><p>A resposta está lá em cima. Mais de 800 mil pessoas assistiram ao clone da Grazi e mais de 17 mil decidiram seguir ela depois disso.</p></details>
@@ -362,6 +414,10 @@
   <img src="" alt="">
 </dialog>
 
-<script src="script.js"></script>
+<script src="bolha-img.js"></script>
+<script src="bolha.js?v=2"></script>
+<script src="script.js?v=3"></script>
+<script src="carrossel.js?v=5"></script>
+<script src="cards.js?v=2"></script>
 </body>
 </html>
