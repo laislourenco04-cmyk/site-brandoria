@@ -17,14 +17,78 @@ document.querySelectorAll("[data-wa]").forEach((a) => {
 const topbar = document.querySelector(".topbar");
 const dock = document.querySelector("[data-dock]");
 const hero = document.querySelector(".hero");
+const heroBtn = hero.querySelector(".hero__cta .btn");
 const onScroll = () => {
   topbar.classList.toggle("is-scrolled", window.scrollY > 20);
-  const pastHero = window.scrollY > hero.offsetHeight * 0.75;
+  const pastHero = heroBtn.getBoundingClientRect().bottom < 60; // nunca dois botões iguais na tela
   const nearEnd = window.innerHeight + window.scrollY > document.body.scrollHeight - 260;
-  dock.classList.toggle("is-visible", pastHero && !nearEnd);
+  const comBarra = pastHero && !nearEnd;
+  dock.classList.toggle("is-visible", comBarra);
+  topbar.classList.toggle("com-barra", comBarra); // some o botão do topo: nunca os dois juntos
 };
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
+
+// --- Bolha em movimento (motor em bolha.js, arte em bolha-img.js) ---
+// Com "reduzir movimento", sem WebGL 2 ou em caso de erro, ficam as imagens normais.
+const menosMovimento = matchMedia("(prefers-reduced-motion: reduce)");
+const criarBolha = async (canvas, opts) => {
+  if (!window.Bolha || !window.BOLHA_IMG) return null;
+  const bolha = new Bolha(canvas, { ...window.BOLHA_IMG, ...opts });
+  if (opts.entrada) bolha.entrar();
+  try { return (await bolha.iniciar()) ? bolha : null; } catch { return null; }
+};
+
+// Logo: flutua de leve ao passar o mouse, tocar ou focar; depois volta a ser a arte original
+(async () => {
+  const logo = document.querySelector(".topbar__logo");
+  const canvas = logo.querySelector("[data-bolha-logo]");
+  const parar = () => logo.classList.remove("is-viva");
+  // raio e centro medidos na arte do logo, para o logo com 34px de altura
+  const bolha = await criarBolha(canvas, { raio: 13.13, centro: [24 + 16.4, 16 + 17.4], vida: false, aoDormir: parar });
+  if (!bolha) return;
+  let ok = true;
+  canvas.addEventListener("webglcontextlost", () => { ok = false; parar(); });
+
+  const brincar = () => {
+    if (!ok || menosMovimento.matches || logo.classList.contains("is-viva")) return;
+    logo.classList.add("is-viva");
+    bolha.subir(1.4);
+    bolha.ligar();
+  };
+  logo.addEventListener("pointerenter", brincar); // mouse e toque
+  logo.addEventListener("focus", () => logo.matches(":focus-visible") && brincar());
+})();
+
+// Abertura: desce devagar e flutua sozinha. Não reage ao mouse nem ao toque (regra da marca)
+(async () => {
+  const orb = document.querySelector("[data-bolha-hero]");
+  const canvas = orb.querySelector(".bolha__tela");
+  const chao = orb.querySelector(".bolha__chao");
+  if (menosMovimento.matches) return;
+
+  const raio = () => orb.offsetWidth * 0.4212;
+  const opts = { raio: raio(), centro: [0, 0], altura: 0.3, pausa: [7, 12], entrada: true };
+  orb.classList.add("is-viva"); // o canvas precisa de tamanho antes do primeiro desenho
+  const medir = (b) => { const r = raio(); b.o.raio = r; b.o.centro = [r * 3.5, r * 3.6]; };
+  opts.centro = [opts.raio * 3.5, opts.raio * 3.6];
+  const bolha = await criarBolha(canvas, opts);
+  const desistir = () => orb.classList.remove("is-viva");
+  if (!bolha) return desistir();
+  canvas.addEventListener("webglcontextlost", desistir);
+  menosMovimento.addEventListener("change", () => {
+    bolha.parada = menosMovimento.matches;
+    orb.classList.toggle("is-viva", !menosMovimento.matches);
+  });
+  new ResizeObserver(() => medir(bolha)).observe(orb);
+
+  // a luz no chão enfraquece quando ela sobe: é o que dá peso à subida
+  bolha.onframe = (b) => {
+    const k = 1 / (1 + Math.max(0, -b.y) * 0.9);
+    chao.style.transform = `translateX(${b.x * b.o.raio}px) scale(${0.55 + 0.45 * k}, ${0.7 + 0.3 * k})`;
+    chao.style.opacity = (k * k * b.alpha).toFixed(3);
+  };
+})();
 
 // --- Entrada suave dos blocos ---
 const io = new IntersectionObserver((entries) => {
@@ -35,15 +99,12 @@ const io = new IntersectionObserver((entries) => {
     }
   });
 }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
-document.querySelectorAll(".reveal, .chat").forEach((el) => io.observe(el));
-
-// --- Deck dos três produtos (abre o card em foco) ---
-const cards = document.querySelectorAll(".deck__card");
-const openCard = (card) => cards.forEach((c) => c.classList.toggle("is-open", c === card));
-cards.forEach((card) => {
-  card.addEventListener("mouseenter", () => openCard(card));
-  card.addEventListener("focus", () => openCard(card));
+const PRIMEIRA_TELA = ".hero__cena .reveal, .hero .pill";
+document.querySelectorAll(".reveal, .chat").forEach((el) => {
+  if (!el.matches(PRIMEIRA_TELA)) io.observe(el);
 });
+// a primeira tela não espera a rolagem
+requestAnimationFrame(() => document.querySelectorAll(PRIMEIRA_TELA).forEach((el) => el.classList.add("is-in")));
 
 // --- Comparação Grazi real x clone ---
 const compare = document.querySelector("[data-compare]");
@@ -77,13 +138,6 @@ const revealBtn = document.querySelector("[data-reveal]");
 revealBtn.addEventListener("click", () => {
   const on = compare.classList.toggle("is-revealed");
   revealBtn.textContent = on ? "Esconder" : "Revelar";
-});
-
-// --- Mural de resultados em loop contínuo ---
-const track = document.querySelector(".marquee__track");
-track.innerHTML += track.innerHTML;
-track.querySelectorAll("img").forEach((img, i, all) => {
-  if (i >= all.length / 2) img.setAttribute("aria-hidden", "true");
 });
 
 // --- Zoom dos prints ---
